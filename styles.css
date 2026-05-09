@@ -1,0 +1,862 @@
+/* ============================================================
+   치지직 생방송 모니터 - 공통 스타일 (라이트 + 다크모드)
+   ============================================================ */
+
+/* ── 기본 리셋 & 폰트 ─────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── 다크모드 ─────────────────────────────────────────── */
+body.dark {
+  background: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.dark .popup-container,
+body.dark .timer-container {
+  background: #16213e;
+}
+
+body.dark .header {
+  background: #0f3460;
+  border-bottom-color: #1a1a4e;
+}
+
+body.dark input,
+body.dark select {
+  background: #1a1a3e;
+  color: #e0e0e0;
+  border-color: #333366;
+}
+
+body.dark .streamer-card {
+  background: #1a1a3e;
+  border-color: #333366;
+}
+
+body.dark .streamer-card.is-live {
+  border-color: #e74c3c;
+  background: #1a1a3e;
+}
+
+body.dark .settings-panel {
+  background: #1a1a3e;
+  border-color: #333366;
+}
+
+body.dark .memo-row {
+  background: #1a1a3e;
+  border-color: #333366;
+}
+
+body.dark .memo-list-header {
+  background: #0f3460;
+}
+
+body.dark .timer-footer {
+  background: #0f3460;
+}
+
+body.dark .btn-secondary {
+  background: #333366;
+  color: #e0e0e0;
+}
+
+body.dark .tag-btn {
+  background: #333366;
+  color: #ccc;
+}
+
+body.dark .tag-chip {
+  background: #333366;
+  color: #ddd;
+}
+
+body.dark .hint {
+  color: #888;
+}
+
+body.dark .shortcut-info {
+  color: #888;
+}
+
+body.dark kbd {
+  background: #333366;
+  border-color: #555;
+  color: #ddd;
+}
+
+/* ── 팝업 컨테이너 ───────────────────────────────────── */
+.popup-container {
+  width: 420px;
+  min-height: 300px;
+  max-height: 600px;
+  overflow-y: auto;
+  background: #fff;
+  padding: 0;
+}
+
+/* ── 헤더 ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #00c473, #00b068);
+  color: #fff;
+  border-bottom: 2px solid #009e5c;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ── 아이콘 버튼 ──────────────────────────────────────── */
+.icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── 스트리머 추가 영역 ──────────────────────────────── */
+.add-streamer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 4px;
+}
+
+.add-streamer input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-streamer input:focus {
+  border-color: #00c473;
+}
+
+.hint {
+  padding: 2px 16px 10px;
+  font-size: 11px;
+  color: #999;
+}
+
+.hint strong {
+  color: #00c473;
+}
+
+/* ── 버튼 스타일 ──────────────────────────────────────── */
+.btn-primary {
+  background: #00c473;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #00a65f;
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #e8e8ed;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #dcdce0;
+}
+
+.btn-small {
+  background: #e8e8ed;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-small:hover {
+  background: #dcdce0;
+}
+
+.btn-danger {
+  background: #ff4757;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #e8384f;
+}
+
+/* ── 스트리머 카드 ────────────────────────────────────── */
+.streamer-list {
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.streamer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #fafafa;
+  border: 1.5px solid #eee;
+  border-radius: 10px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.streamer-card.is-live {
+  border-color: #e74c3c;
+  background: #fff5f5;
+}
+
+.streamer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.streamer-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.streamer-details {
+  min-width: 0;
+}
+
+.streamer-name {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.live {
+  background: #e74c3c;
+  box-shadow: 0 0 6px rgba(231, 76, 60, 0.6);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-dot.offline {
+  background: #bbb;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.live-badge {
+  background: #e74c3c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.streamer-title {
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.streamer-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btn-on {
+  background: #00c473;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-on:hover {
+  background: #00a65f;
+}
+
+.btn-off {
+  background: #999;
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-off:hover {
+  background: #777;
+}
+
+.btn-watch {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.btn-watch:hover {
+  background: #c0392b;
+}
+
+.btn-timer {
+  background: #00c473;
+  color: #fff;
+}
+
+.btn-timer:hover {
+  background: #00a65f;
+}
+
+/* ── 설정 패널 ────────────────────────────────────────── */
+.settings-panel {
+  margin: 8px 16px;
+  padding: 16px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.settings-panel.hidden {
+  display: none;
+}
+
+.settings-panel h2 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.settings-panel h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.setting-group {
+  margin-bottom: 10px;
+}
+
+.setting-group label {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.setting-group input[type="number"] {
+  width: 80px;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+/* ── 태그 ─────────────────────────────────────────────── */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e8f8ef;
+  color: #00a65f;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag-chip.small {
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.tag-add-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tag-add-row input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* ── 토스트 ──────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #333;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   타이머 페이지 전용 스타일
+   ============================================================ */
+
+.timer-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* ── 타이머 헤더 ──────────────────────────────────────── */
+.timer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #00c473, #00b068);
+  color: #fff;
+}
+
+.timer-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stream-title {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* ── 타이머 디스플레이 ────────────────────────────────── */
+.timer-display-section {
+  padding: 24px;
+  text-align: center;
+}
+
+.timer-display {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  color: #1d1d1f;
+}
+
+body.dark .timer-display {
+  color: #00e88a;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.timer-controls button {
+  min-width: 100px;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.btn-primary.active {
+  background: #009e5c;
+  box-shadow: 0 0 12px rgba(0, 196, 115, 0.4);
+}
+
+/* ── 시간 보정 ────────────────────────────────────────── */
+.time-adjust-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px 16px;
+  flex-wrap: wrap;
+}
+
+.adjust-label {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.time-input {
+  width: 100px;
+  padding: 6px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-family: "Consolas", monospace;
+  font-size: 14px;
+  text-align: center;
+}
+
+.btn-adjust {
+  background: #3498db;
+  color: #fff;
+  padding: 6px 14px;
+}
+
+.btn-adjust:hover {
+  background: #2980b9;
+}
+
+.btn-sync {
+  background: #9b59b6;
+  color: #fff;
+  padding: 6px 14px;
+}
+
+.btn-sync:hover {
+  background: #8e44ad;
+}
+
+/* ── 편집점 & 리방 버튼 ──────────────────────────────── */
+.action-section {
+  display: flex;
+  gap: 10px;
+  padding: 0 24px 16px;
+}
+
+.btn-mark {
+  flex: 1;
+  padding: 12px;
+  background: #00c473;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-mark:hover {
+  background: #00a65f;
+}
+
+.btn-rebang {
+  padding: 12px 24px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-rebang:hover {
+  background: #c0392b;
+}
+
+.btn-save {
+  padding: 12px 24px;
+  background: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-save:hover {
+  background: #2980b9;
+}
+
+/* ── 태그 프리셋 ──────────────────────────────────────── */
+.tag-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px 12px;
+  flex-wrap: wrap;
+}
+
+.tag-label {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag-btn {
+  padding: 4px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tag-btn:hover {
+  border-color: #00c473;
+  color: #00c473;
+}
+
+.tag-btn.active {
+  background: #00c473;
+  color: #fff;
+  border-color: #00c473;
+}
+
+/* ── 단축키 안내 ──────────────────────────────────────── */
+.shortcut-info {
+  padding: 0 24px 16px;
+  font-size: 12px;
+  color: #999;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+}
+
+/* ── 편집점 목록 ──────────────────────────────────────── */
+.memo-list-section {
+  padding: 0 24px;
+}
+
+.memo-list-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f0f0f2;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.col-time { width: 100px; flex-shrink: 0; }
+.col-tag { width: 80px; flex-shrink: 0; }
+.col-memo { flex: 1; }
+.col-action { width: 50px; flex-shrink: 0; }
+
+.memo-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1.5px solid #eee;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.memo-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f0f0f2;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.memo-row:hover {
+  background: #f9f9fb;
+}
+
+body.dark .memo-row:hover {
+  background: #222255;
+}
+
+.memo-time {
+  width: 100px;
+  flex-shrink: 0;
+  font-family: "Consolas", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #00a65f;
+}
+
+.memo-tag-display {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.memo-input {
+  flex: 1;
+  padding: 5px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.memo-input:focus {
+  border-color: #00c473;
+}
+
+body.dark .memo-input {
+  background: #222255;
+  border-color: #444477;
+  color: #e0e0e0;
+}
+
+.memo-delete {
+  flex-shrink: 0;
+}
+
+/* ── 리방 구분선 ──────────────────────────────────────── */
+.separator-row {
+  justify-content: space-between;
+  background: #fff5f5;
+  border-bottom: 1px solid #f0e0e0;
+}
+
+body.dark .separator-row {
+  background: #2a1a1a;
+  border-bottom-color: #442222;
+}
+
+.separator-text {
+  font-weight: 700;
+  color: #c0392b;
+  font-size: 13px;
+  flex: 1;
+}
+
+/* ── 푸터 ─────────────────────────────────────────────── */
+.timer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  margin-top: 16px;
+  background: #f5f5f7;
+  font-size: 12px;
+  color: #888;
+}
+
+.status-text {
+  color: #3498db;
+  font-weight: 500;
+}
+
+.autosave-indicator {
+  color: #aaa;
+}
