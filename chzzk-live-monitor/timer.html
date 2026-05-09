@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>치지직 편집점 타이머</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="timer-app" class="timer-container">
+
+    <!-- 방송 정보 헤더 -->
+    <header class="timer-header">
+      <div class="stream-info">
+        <h1 id="streamer-name">편집점 타이머</h1>
+        <p id="stream-title" class="stream-title"></p>
+      </div>
+      <button id="btn-timer-darkmode" class="icon-btn" title="다크모드 전환">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </header>
+
+    <!-- 타이머 디스플레이 -->
+    <section class="timer-display-section">
+      <div class="timer-display" id="timer-display">00:00:00</div>
+      <div class="timer-controls">
+        <button id="btn-start" class="btn-primary">시작</button>
+        <button id="btn-pause" class="btn-secondary">일시정지</button>
+        <button id="btn-reset" class="btn-secondary">초기화</button>
+      </div>
+    </section>
+
+    <!-- 시간 보정 -->
+    <section class="time-adjust-section">
+      <span class="adjust-label">시간 보정:</span>
+      <input id="input-adjust" type="text" value="00:00:30" placeholder="HH:MM:SS" class="time-input">
+      <button id="btn-adjust-plus" class="btn-small btn-adjust">+ 추가</button>
+      <button id="btn-adjust-minus" class="btn-small btn-adjust">- 감소</button>
+      <button id="btn-sync" class="btn-small btn-sync" title="치지직 방송 시작 시간으로 동기화">자동 동기화</button>
+    </section>
+
+    <!-- 편집점 & 리방 버튼 -->
+    <section class="action-section">
+      <button id="btn-mark" class="btn-mark">편집점 추가</button>
+      <button id="btn-rebang" class="btn-rebang">리방</button>
+      <button id="btn-save" class="btn-save">완료 및 저장</button>
+    </section>
+
+    <!-- 태그 프리셋 -->
+    <section class="tag-section">
+      <span class="tag-label">빠른 태그:</span>
+      <div id="tag-presets" class="tag-presets"></div>
+    </section>
+
+    <!-- 단축키 안내 -->
+    <div class="shortcut-info">
+      단축키: <kbd>Enter</kbd> 편집점 추가 · <kbd>F8</kbd> 편집점 추가 · <kbd>Ctrl+S</kbd> 저장
+    </div>
+
+    <!-- 편집점 목록 -->
+    <section class="memo-list-section">
+      <div class="memo-list-header">
+        <span class="col-time">시간/구분</span>
+        <span class="col-tag">태그</span>
+        <span class="col-memo">메모</span>
+        <span class="col-action"></span>
+      </div>
+      <div id="memo-list" class="memo-list"></div>
+    </section>
+
+    <!-- 자동 저장 상태 -->
+    <footer class="timer-footer">
+      <span id="status-text" class="status-text">준비됨</span>
+      <span id="autosave-indicator" class="autosave-indicator">자동 저장: 대기</span>
+    </footer>
+
+  </div>
+
+  <script src="timer.js"></script>
+</body>
+</html>
